@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Harian Mekanik</title>
+
+<style>
+body {
+    font-family: Bahnschrift, sans-serif;
+    background: #008080;
+    margin: 0;
+    padding: 10px;
+}
+
+.container {
+    max-width: 500px;
+    background: white;
+    margin: auto;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+h2 {
+    text-align: center;
+}
+
+img {
+    display: block;
+    margin: auto;
+    width: 120px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="logo.png">
+
+<h2>Laporan Mekanik PT. Huthama Cahaya Langgeng</h2>
+
+<label>Nama Mekanik</label>
+<input type="text" id="nama">
+
+<label>Tanggal</label>
+<input type="date" id="tanggal">
+
+<label>Jam Mulai</label>
+<input type="time" id="jamMulai">
+
+<label>Jam Selesai</label>
+<input type="time" id="jamSelesai">
+
+<label>No Pol / Unit</label>
+<input type="text" id="unit" placeholder="BM xxxx XX">
+
+<label>HM / KM</label>
+<input type="number" id="hm">
+
+<label>Lokasi Kerja</label>
+<input type="text" id="lokasi" placeholder="Workshop / Storing">
+
+<label>Jenis Pekerjaan</label>
+<select id="jenis">
+<option>PM</option>
+<option>Repair</option>
+<option>Maintenance</option>
+</select>
+
+<label>Status Unit</label>
+<select id="status">
+<option>Ready For Use</option>
+<option>Progress</option>
+<option>Waiting Part</option>
+</select>
+
+<label>Deskripsi Pekerjaan</label>
+<textarea id="deskripsi"></textarea>
+
+<label>Upload Foto</label>
+<input type="file" id="foto" accept="image/*">
+
+<button onclick="kirimWA()">Kirim ke WhatsApp</button>
+
+</div>
+
+<script>
+function kirimWA() {
+
+let nama = document.getElementById("nama").value;
+let tanggal = document.getElementById("tanggal").value;
+let unit = document.getElementById("unit").value;
+let mulai = document.getElementById("mulai").value;
+let selesai = document.getElementById("selesai").value;
+let jenis = document.getElementById("jenis").value;
+let status = document.getElementById("status").value;
+let deskripsi = document.getElementById("deskripsi").value;
+
+let pesan = `*LAPORAN MEKANIK*%0A
+Nama: ${nama}%0A
+Tanggal: ${tanggal}%0A
+Unit: ${unit}%0A
+Jam: ${mulai} - ${selesai}%0A
+Pekerjaan: ${jenis}%0A
+Status: ${status}%0A
+Deskripsi: ${deskripsi}`;
+
+let nomor1 = "6281255797119"; // ganti
+let nomor2 = "6281270443089"; // ganti
+
+window.open(`https://wa.me/${nomor1}?text=${pesan}`, '_blank');
+window.open(`https://wa.me/${nomor2}?text=${pesan}`, '_blank');
+
+}
+</script>
+
+</body>
+</html>
